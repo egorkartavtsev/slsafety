@@ -1,0 +1,68 @@
+.alist {
+	font-size: 1em;
+	border-collapse: collapse;
+	border-spacing: 0; 
+}
+
+.alist tr.items:nth-child(2n+1) {
+}
+
+
+.alist td { 
+	vertical-align: top; 
+}
+
+.alist .th { 
+}
+
+.alist .row { 
+}
+
+.alist .row:hover { 
+	background-color: rgb(224, 240, 255);
+}
+
+.alist .th td, .alist .th th { 
+	padding-left: 0.5em; 
+	padding-right: 0.5em;
+	text-align: left;
+	border-style: solid;
+	border-width: 1px;
+	border-color: #FFFFFF #916b3d #916b3d #FFFFFF;
+}
+
+.alist td {
+	padding-left: 0.5em; 
+	padding-right: 0.5em;
+}
+
+.ra {
+	text-align: right;
+}
+
+.nowrap {
+	white-space: nowrap;
+}
+
+.sortable {
+	cursor: pointer;
+}
+
+.notfocused {
+	border: solid 1px transparent;
+}
+
+.focused {
+	outline: 0;
+	border-style: solid !important;
+	border-width: 1px !important;
+}
+	
+.focused td {
+	outline: 0;
+	border-top-style: solid !important;
+	border-top-width: 1px !important;
+	border-bottom-style: solid !important;
+	border-bottom-width: 1px !important;
+}
+

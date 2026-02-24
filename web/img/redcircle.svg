@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" version="1.1">
+  <defs>
+    <radialGradient id="higrad" cx="0.5" cy="0.5" r="1"
+        fx="0.36" fy="0.33">
+      <stop offset="2%" stop-color="white"/>
+      <stop offset="30%" stop-color="red"/>
+    </radialGradient>
+  </defs>
+  <circle cx="50" cy="50" r="50" fill="url('#higrad')" />
+</svg>

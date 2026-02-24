@@ -1,0 +1,6 @@
+<?xml version="1.0"?>
+<svg viewBox="0 0 32 32" version="1.1" xmlns="http://www.w3.org/2000/svg">
+  <circle stroke-dasharray="34 100" fill="red" stroke="blue"></circle>
+  <circle class='second' stroke-dasharray="36 100" fill="red"></circle>
+  <circle class='third' stroke-dasharray="3 100" fill="red"></circle>
+</svg>

@@ -1,0 +1,39 @@
+<html>
+    <head>
+<wicket:head>
+	<wicket:link>
+		<script src="js.js" type="application/javascript"></script>
+		<link rel="stylesheet" type="text/css" href="css.css" />
+	</wicket:link>
+</wicket:head>
+    </head>
+    <body>
+	<wicket:panel>
+		<div id="netSearchDlg" style="display:none">
+			<table style="font-size:0.9em">
+				<tr>
+					<td colspan="1">Адрес[:порт]</td>
+					<td colspan="4"><input id="nsdAddress" type="text" minlength="30" style="width:100%;"></td>
+				</tr>
+				<tr>
+					<td>Имя</td>
+					<td><input id="nsdUser" type="text"></td>
+					<td>Пароль</td>
+					<td><input id="nsdPass" type="text"></td>
+					<td><button wicket:id="nsdSearch" id="nsdSearch">Поиск</button></td>
+				</tr>
+				<tr>
+					<td colspan="5">
+						<div wicket:id="nsdCamList" id="nsdCamList">
+							<div wicket:id="nsdCam" class="nsdCam" tabindex="0">
+								<span wicket:id="nsdCamLabel"></span>
+							</div>
+						</div>
+					</td>
+				</tr>
+			</table>
+			
+		</div>
+	</wicket:panel>
+    </body>
+</html>

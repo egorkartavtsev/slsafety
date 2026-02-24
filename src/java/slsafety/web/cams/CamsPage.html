@@ -1,0 +1,90 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"
+      abc="def"> 
+    <head>
+        <wicket:head>
+            <link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+            <link rel="stylesheet" type="text/css" href="css/alist.css" />
+            <script src="js/kbnav.js" type="text/javascript"></script>
+            
+            <wicket:link>
+                <link rel="stylesheet" type="text/css" href="cams.css" />
+                <script src="cams.js" type="text/javascript"></script>
+            </wicket:link>
+        </wicket:head>
+    </head>
+    
+    <wicket:extend>
+        <center class="main">
+            <div class="top-panel">
+                <table id="alist" class="alist th_table">
+                    <thead>
+                        <tr class="th" style="vertical-align: top;">
+                            <th>Название</th>
+                            <th>Расположение</th>
+                            <th><span title="ID на платформе Видеоаналитика">ВА id</span></th>
+                        </tr>
+                    </thead>
+                    <tr wicket:id="cam" tabindex="0" class="cam items" title="">
+                        <td wicket:id="name" class="name"></td>
+                        <td><span wicket:id="location"></span></td>
+                        <td><span wicket:id="va_id"></span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="bottom-panel">
+                <button id="editCam">Изменить</button>
+            </div>
+        </center>
+
+        <div id="camDlg" title="Камера" style="display: none;">
+            <form wicket:id="form">
+                <input wicket:id="dlgId" id="dlgId" type="hidden">
+                <table>
+                    <tr>
+                        <td>Название</td>
+                        <td>
+                            <input wicket:id="dlgName" id="dlgName" type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Сервер</td>
+                        <td>
+                            <input wicket:id="dlgHost" id="dlgHost" type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Пользователь</td>
+                        <td>
+                            <input wicket:id="dlgUser" id="dlgUser" type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Пароль</td>
+                        <td>
+                            <input wicket:id="dlgPass" id="dlgPass" type="text">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>Служебные записи архива</td>
+                        <td>
+                            <input wicket:id="dlgStandby" id="dlgStandby" type="checkbox">
+                        </td>
+                    </tr>
+                    <tr>
+                        <td>ID на платформе Видеоаналитика</td>
+                        <td>
+                            <input wicket:id="dlg_va_id" id="dlg-va-id" type="text">
+                        </td>
+                    </tr>
+                </table>
+
+                <div style="display:none;">
+                    <button wicket:id="submit" id="submit">submit</button>
+                </div>
+            </form>	
+        </div>				
+    </wicket:extend>
+</html>

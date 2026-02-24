@@ -1,0 +1,267 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"
+      abc="def"> 
+    <head>
+        <wicket:head>
+            <script src="js/FileSaver.js" type="application/javascript"></script>
+            <script src="js/d3.v7.min.js" type="application/javascript"></script>
+            <script src="js/jquery.datetimepicker.full.js" type="application/javascript"></script>
+            <link rel="stylesheet" type="text/css" href="css/jquery.datetimepicker.css" />
+            <wicket:link>
+                <link rel="stylesheet" type="text/css" href="dp.css" />
+                <link rel="stylesheet" type="text/css" href="list.css" />
+                <script src="list.js" type="text/javascript"></script>
+                <script src="svg.js" type="text/javascript"></script>
+            </wicket:link>
+        </wicket:head>
+    </head>
+    <wicket:extend>
+        <style>
+            #today-btn {
+                background-image: url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAGQAAAAeCAYAAADaW7vzAAAAGXRFWHRTb2Z0d2FyZQBBZG9iZSBJbWFnZVJlYWR5ccllPAAAAyJpVFh0WE1MOmNvbS5hZG9iZS54bXAAAAAAADw/eHBhY2tldCBiZWdpbj0i77u/IiBpZD0iVzVNME1wQ2VoaUh6cmVTek5UY3prYzlkIj8+IDx4OnhtcG1ldGEgeG1sbnM6eD0iYWRvYmU6bnM6bWV0YS8iIHg6eG1wdGs9IkFkb2JlIFhNUCBDb3JlIDUuMy1jMDExIDY2LjE0NTY2MSwgMjAxMi8wMi8wNi0xNDo1NjoyNyAgICAgICAgIj4gPHJkZjpSREYgeG1sbnM6cmRmPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5LzAyLzIyLXJkZi1zeW50YXgtbnMjIj4gPHJkZjpEZXNjcmlwdGlvbiByZGY6YWJvdXQ9IiIgeG1sbnM6eG1wPSJodHRwOi8vbnMuYWRvYmUuY29tL3hhcC8xLjAvIiB4bWxuczp4bXBNTT0iaHR0cDovL25zLmFkb2JlLmNvbS94YXAvMS4wL21tLyIgeG1sbnM6c3RSZWY9Imh0dHA6Ly9ucy5hZG9iZS5jb20veGFwLzEuMC9zVHlwZS9SZXNvdXJjZVJlZiMiIHhtcDpDcmVhdG9yVG9vbD0iQWRvYmUgUGhvdG9zaG9wIENTNiAoV2luZG93cykiIHhtcE1NOkluc3RhbmNlSUQ9InhtcC5paWQ6Q0NBRjI1NjM0M0UwMTFFNDk4NkFGMzJFQkQzQjEwRUIiIHhtcE1NOkRvY3VtZW50SUQ9InhtcC5kaWQ6Q0NBRjI1NjQ0M0UwMTFFNDk4NkFGMzJFQkQzQjEwRUIiPiA8eG1wTU06RGVyaXZlZEZyb20gc3RSZWY6aW5zdGFuY2VJRD0ieG1wLmlpZDpDQ0FGMjU2MTQzRTAxMUU0OTg2QUYzMkVCRDNCMTBFQiIgc3RSZWY6ZG9jdW1lbnRJRD0ieG1wLmRpZDpDQ0FGMjU2MjQzRTAxMUU0OTg2QUYzMkVCRDNCMTBFQiIvPiA8L3JkZjpEZXNjcmlwdGlvbj4gPC9yZGY6UkRGPiA8L3g6eG1wbWV0YT4gPD94cGFja2V0IGVuZD0iciI/PoNEP54AAAIOSURBVHja7Jq9TsMwEMcxrZD4WpBYeKUCe+kTMCACHZh4BFfHO/AAIHZGFhYkBBsSEqxsLCAgXKhbXYOTxh9pfJVP+qutnZ5s/5Lz2Y5I03QhWji2GIcgAokWgfCxNvcOCCGKqiSqhUp0laHOne05vdEyGMfkdxJDVjgwDlEQgYQBgx+ULJaWSXXS6r/ER5FBVR8VfGftTKcITNs+a1XpcFoExREIDF14AVIFxgQUS+h520cdud6wNkC0UBw6BCO/HoCYwBhD8QCkQ/x1mwDyD4plh4D6DDV0TAGyo4HcawLIBBSLDkHeH0Mg2yVP3l4TQMZQDDsEOl/MgHQqhMNuE0D+oBh0CIr8MAKyazBH9WyBuKxDWgbXfjNf32TZ1KWm/Ap1oSk/R53UtQ5xTh3LUlMmT8gt6g51Q9p+SobxgJQ/qmsfZhWywGFSl0yBjCLJCMgXail3b7+rumdVJ2YRss4cN+r6qAHDkPWjPjdJCF4n9RmAD/V9A/Wp4NQassDjwlB6XBiCxcJQWmZZb8THFilfy/lfrTvLghq2TqTHrRMTKNJ0sIhdo15RT+RpyWwFdY96UZ/LdQKBGjcXpcc1AlSFEfLmouD+1knuxBDUVrvOBmoOC/rEcN7OQxKVeJTCiAdUzUJhA2Oez9QTkp72OTVcxDcXY8iKNkxGAJXmJCOQwOa6dhyXsOa6XwEGAKdeb5ET3rQdAAAAAElFTkSuQmCC);
+                width: 23px;
+                background-position: -70px -6px;
+            }
+        </style>
+        <div class="left">
+            <form id="filter" wicket:id="form">
+                <input wicket:id="begin" type="hidden" id="begin">
+                <input wicket:id="end" type="hidden" id="end">
+                <input type="hidden" id="begin-time">
+                <input type="hidden" id="end-time">
+                <input wicket:id="sites" type="hidden" id="sites">
+
+                <div class="dp">
+                    <div class="dp-label">Начало</div>
+                    <span>
+                        <input type="text" id="dp-begin" class="datetimepicker">
+                        <button id="today-btn" title="Сегодня">&nbsp;</button>
+                    </span>
+                </div>
+                <div class="dp">
+                    <div class="dp-label">Конец</div>
+                    <input type="text" id="dp-end" class="datetimepicker">
+                </div>
+
+                <div class="filter-label">Отметки</div>
+                
+                <div class="filter">
+                    <table style="font-size: inherit; width: 100%;">
+                        <tr>
+                            <td>
+                                <input wicket:id="mark-att" type="checkbox">
+                                <img src="/img/redcircle.svg" class="mark-img">
+                                <span>Требует внимания</span>
+                            </td>
+                            <td class='td-count' title='Требует внимания'>
+                                <span class="count total-attentions" wicket:id="total-attentions"></span>
+                            </td>
+
+                        </tr>
+                        <tr>
+                            <td>
+                                <input wicket:id="mark-ok" type="checkbox">
+                                <img src="/img/greencircle.svg" class="mark-img">
+                                <span>Ложная тревога</span>
+                            </td>
+                            <td class='td-count' title='Ложная тревога'>
+                                <span class="count total-false-alarms" wicket:id="total-false-alarms"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input wicket:id="mark-reaction" type="checkbox">
+                                <img src="/img/bluecircle.svg" class="mark-img">
+                                <span>Реакция</span>
+                            </td>
+                            <td class='td-count' title='Реакции'>
+                                <span class="count total-reactions" wicket:id="total-reactions"></span>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>
+                                <input wicket:id="mark-no-marks" type="checkbox">
+                                <img src="/img/graycircle.svg" class="mark-img">
+                                <span>Без отметок</span>
+                            </td>
+                            <td class='td-count' title='Без отметок'>
+                                <span class="count total-no-marks" wicket:id="total-no-marks"></span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+                    
+                <div class="filter-label">Расположение
+                    <!--<span class="count total-count" wicket:id="total-count"></span>-->
+                </div>
+
+                <div class="workshops">
+                    <table style="font-size: inherit; width: 100%;">
+                        <tr wicket:id="loc-total" class="loc-total">
+                            <td colspan="3" class="name-count">
+                                <span class="ws-label">Всего</span>
+                            </td>
+                            <td class='td-count' title='Всего'>
+                                <span wicket:id="ws-count" class="ws-count"></span>
+                            </td>
+                            <td class='td-count' title='Требует внимания'>
+                                <span wicket:id="ws-attentions" class="ws-attentions"></span>
+                            </td>
+                            <td class='td-count' title='Ложная тревога'>
+                                <span wicket:id="ws-false-alarms" class="ws-false-alarms"></span>
+                            </td>                                
+                            <td class='td-count' title='Реакции'>
+                                <span wicket:id="ws-reactions" class="ws-reactions"></span>
+                            </td>
+                        </tr>
+                    <wicket:container wicket:id="loc-item">
+                        <tr class="ws">
+                            <td class="td1">
+                                <input class="ws-cb" type="checkbox">
+                            </td>
+                            <td colspan="2" class="td23 name-count">
+                                <span wicket:id="ws-name" class="ws-label"></span>
+                            </td>
+                            <td class='td-count' title='Всего'>
+                                <span wicket:id="ws-count" class="ws-count"></span>
+                            </td>
+                            <td class='td-count' title='Требует внимания'>
+                                <span wicket:id="ws-attentions" class="ws-attentions"></span>
+                            </td>
+                            <td class='td-count' title='Ложная тревога'>
+                                <span wicket:id="ws-false-alarms" class="ws-false-alarms"></span>
+                            </td>                                
+                            <td class='td-count' title='Реакции'>
+                                <span wicket:id="ws-reactions" class="ws-reactions"></span>
+                            </td>
+                        </tr>
+                        <tr wicket:id="sites" class="site">
+                            <td class="td1"></td>
+                            <td class="td2" style="vertical-align: top;">
+                                <input wicket:id="site-cb" class="site-cb" type="checkbox">
+                            </td>
+                            <td class="td3 name-count">
+                                <span wicket:id="site-name" class="site-label"></span>
+                            </td>
+                            <td class='td-count'>
+                                <span wicket:id="site-count" class="site-count"></span>
+                            </td>
+                            <td class='td-count'>
+                                <span wicket:id="site-attentions" class="site-attentions"></span>
+                            </td>
+                            <td class='td-count'>
+                                <span wicket:id="site-false-alarms" class="site-false-alarms"></span>
+                            </td>
+                            <td class='td-count'>
+                                <span wicket:id="site-reactions" class="site-reactions"></span>
+                            </td>
+                        </tr>
+                    </wicket:container>
+                    </table>
+                </div>
+
+                <input id="submit" type="submit" value="Обновить">
+            </form>
+            <button wicket:id="csv-button" id="csv" type="button">Сохранить в CSV</button>
+            <div wicket:id="csv-data" id="csv-data" style="display: none"></div>
+            <div wicket:id="graph-data" id="graph-data" style="display: none"></div>
+        </div>
+        <div class="right">
+            <div id="navigation">
+                <button title="Первая страница" type="button" id="nav_first"><span>&lt;&lt;</span></button>
+                <button title="Предыдущая страница" type="button" id="nav_prev">&lt;</button>
+                <button title="Текущая страница" type="button" id="nav_cur">
+                    <span wicket:id="nav_cur"></span><span>&nbsp;из&nbsp;</span><span wicket:id="nav_total"></span>
+                </button>
+                <button title="Следущая страница" type="button" id="nav_next">&gt;</button>
+                <button title="Последняя страница" type="button" id="nav_last">&gt;&gt;</button>
+                <!--
+                <span>На странице:</span><input id="ipp" type="text" size="3">
+                <span>Размер:</span><input id="size" type="text" size="4"> -->
+            </div>
+
+            <form style="display: none;" wicket:id="nav_form">
+                <input type="hidden" id="nav_dir" wicket:id="nav_dir">
+                <input type="hidden" id="nav_ipp" wicket:id="nav_ipp">
+                <input type="hidden" id="nav_size" wicket:id="nav_size">
+                <submit wicket:id="nav_submit" id="nav_submit"></submit>
+            </form>
+
+            <div wicket:id="items" id="items">
+                <div wicket:id="item" class="item">
+                    <div>
+                        <div class="video-holder">
+                            <img wicket:id="item-image"></img>
+                            <video wicket:id="item-video" style="display: none;"></video>
+                            <div class="event-frame"></div>
+                            <div class="zone-frame"></div>
+                        </div>
+                        <div class="item-label-zone">
+                            <span title="Требует внимания" class="mark mark-no-att"></span>
+                            <span title="Ложная тревога" class="mark mark-no-ok"></span>
+                            <span title="Нет реакции" class="reaction off"></span>
+                            <a wicket:id="live" title="Видео" ><span class="btn-cam btn-cam-video"></span></a>
+                            <span wicket:id="arc" title="Архив" class="btn-cam btn-cam-arc"></span>
+                            <span wicket:id="item-label-date" class="item-label item-label-date"></span>
+                            <span wicket:id="item-label-cam" class="item-label item-label-cam"></span>
+                            <span class="location" wicket:id="item-label-location">
+                                <span wicket:id="item-label-ws" class="item-label item-label-ws"></span>
+                                <span wicket:id="item-label-site" class="item-label item-label-site"></span>
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--            
+                        <div class="no-items-box">
+                            <div class="no-items-msg">Нет событий</div>
+                        </div>
+            -->
+            <div id="graphics" class="graphics">
+                <!-- <div wicket:id='graphics'></div> -->
+                <div id="d3svg" class="d3graphics"></div>
+            </div>
+            
+            <div id="grid-bottom-anchor" style="visibility:none; position: absolute; bottom: 0"></div>
+            
+            <div id="video" style="z-index:5000; position:absolute; left:0; top:0; width:100%; height:100%; display: none;">
+                <div style="background:#000; position: absolute; left: 0%; top: 0%; width: 100%; height: 100%; opacity:0.0">
+                </div>
+                <div style="background:#fff; border: 2px solid #496594; box-shadow: 5px 5px 10px rgba(0,0,0,0.5); position: relative; left: 5vw; top: 5vh; width: 90vw; height: 90vh; opacity:1">
+                    <a href="#" id="close" style="position: absolute; left: 5px; top:5px;">
+                        <div title='Закрыть' style='font-weight: bold; color: #0000C0;'>
+                            [X]
+                        </div>
+                    </a>
+                    <table style='width:100%; height: 100%;'>
+                        <tr>
+                            <td style="text-align: center; font-weight: bold;">
+                                <span id="videoPlace"></span>
+                            </td>
+                        </tr>
+                        <tr align="center">
+                            <td align="center" style="text-align: center; vertical-align: middle; height:100%; max-height: 100%;">
+                                <span id="wait">
+                                    Ожидание видео...
+                                </span>
+                                <video id="hls" style="max-width: 80vw; max-height: 80vh;">
+                                </video>
+                                <span wicket:id="camera" id="camera" style="text-align: center; vertical-align: middle; max-width: 80vw; max-height: 80vh;">
+                                    Ожидание видео
+                                </span>
+                            </td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+            
+        <div id="reactionsMenu"></div>
+        <script wicket:id="reactions">
+            var reactions = [
+            ];
+        </script>
+    </wicket:extend>
+</html>

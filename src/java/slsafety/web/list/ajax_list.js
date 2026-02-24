@@ -1,0 +1,3 @@
+function getAjaxCallback() {
+    return '${callbackUrl}';
+}

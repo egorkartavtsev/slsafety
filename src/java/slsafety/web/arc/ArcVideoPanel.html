@@ -1,0 +1,29 @@
+<wicket:head>
+    <wicket:link>
+		<script src="AVP.js" type="application/javascript"></script>
+    </wicket:link>
+    <style>
+        .arc_video_panel {
+            position:relative;
+            display:inline-block;
+            overflow:hidden;                
+            margin: 0;
+            padding: 0;
+            vertical-align: middle;
+            text-align: center;
+            white-space: nowrap;
+            background-color: blue;
+        }
+        .arc_video_panel > img {
+            display: none;
+            max-width: 80vw;
+            max-height: 80vh;
+        }
+    </style>    
+</wicket:head>
+<wicket:panel>
+    <div class="arc_video_panel">
+        <img wicket:id="arc-sample" src="" alt=""/>
+        <img src="" alt=""/>
+    </div>
+</wicket:panel>

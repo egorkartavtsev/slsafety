@@ -1,0 +1,109 @@
+.action {
+	text-align: center;
+}
+
+.main {
+	width: 100%;
+	height: 100%;
+	
+	display: grid;
+	display: -ms-grid;
+	
+  	grid-template-rows: 1fr auto;
+  	-ms-grid-rows:  1fr auto;
+	
+  	grid-template-columns: 1fr;
+  	-ms-grid-columns: 1fr;
+}
+
+.top-panel {
+  	grid-row: 1;
+  	-ms-grid-row: 1;
+	
+  	grid-column: 1;
+  	-ms-grid-column: 1;
+}
+
+.bottom-panel {
+  	grid-row: 2;
+  	-ms-grid-row: 2;
+	
+  	grid-column: 1;
+  	-ms-grid-column: 1;
+	
+	margin-bottom: 1em;
+}
+
+.alist {
+	min-width: 50%;
+	min-height: 0;
+	margin-top: 2em;
+}
+
+.alist td:nth-child(2) {
+	max-width: 1em;
+}
+
+.alist tr {
+	cursor: pointer;
+}
+
+.alist .th td {
+	font-weight: bold;
+}
+
+.alist tr:last-child {
+	height: 100%;
+}
+
+.bottom-form {
+	margin-top: 1em;
+}
+
+.page-header {
+	font-size: 1em !important;
+}
+
+tr.current-kb {
+	border-left: #0000C0 2px soild;
+}
+
+.tt-table {
+	font-size: 0.9em;
+}
+
+.tt-row {
+	vertical-align: top;
+}
+
+.tt-td1 {
+	font-weight: bold;
+}
+
+.closed-group {
+	color: blue;
+}
+
+div.ui-tooltip {
+	max-width: 40em;
+}
+
+.fields td {
+    vertical-align: top;
+}
+
+.workshops {
+    max-height: 14em;
+    overflow: auto;
+    min-width: 20em;
+    border: 1px solid lightgrey;
+    padding: 0.5em;
+}
+
+.ws-label {
+    font-weight: bold;
+}
+
+.site {
+    padding-left: 1em;
+}

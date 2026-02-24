@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<web-app version="3.1" xmlns="http://xmlns.jcp.org/xml/ns/javaee" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://xmlns.jcp.org/xml/ns/javaee http://xmlns.jcp.org/xml/ns/javaee/web-app_3_1.xsd">
+    <filter>
+        <filter-name>WicketApplication</filter-name>
+        <filter-class>org.apache.wicket.protocol.http.WicketFilter</filter-class>
+        <init-param>
+            <param-name>applicationClassName</param-name>
+            <param-value>slsafety.app.TheApp</param-value>
+        </init-param>
+    </filter>
+    <filter-mapping>
+        <filter-name>WicketApplication</filter-name>
+        <url-pattern>/*</url-pattern>
+    </filter-mapping>
+    <servlet>
+        <servlet-name>ApiUpload</servlet-name>
+        <servlet-class>slsafety.api.ApiUploadServlet</servlet-class>
+        <multipart-config>
+            <location>tmp/</location>
+            <max-file-size>100000000</max-file-size>
+            <max-request-size>100000000</max-request-size>
+            <file-size-threshold>10000000</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>ApiUpload</servlet-name>
+        <url-pattern>/api/upload/send</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>default</servlet-name>
+        <init-param>
+            <param-name>useFileMappedBuffer</param-name>
+            <param-value>false</param-value>
+        </init-param>
+    </servlet>
+    <session-config>
+        <!-- in minutes -->
+        <session-timeout>
+            120
+        </session-timeout>
+    </session-config>
+    <welcome-file-list>
+        <welcome-file/>
+    </welcome-file-list>
+    <context-param>
+        <param-name>configuration</param-name>
+        <!--<param-value>development</param-value>-->
+        <param-value>deployment</param-value>
+    </context-param>
+    <context-param>
+        <param-name>org.eclipse.jetty.servlet.Default.dirAllowed</param-name>
+        <param-value>false</param-value>
+    </context-param>
+</web-app>

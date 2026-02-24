@@ -1,0 +1,35 @@
+.ui-widget {
+    font-size: 0.75em;
+    font-family: arial,helvetica,sans-serif;
+}
+
+.ui-widget-content .ui-state-default {
+    font-weight: normal;
+    background: #eeeff0;
+    color: #17548d;
+}
+
+.ui-widget-header {
+    color: #17548d;
+    background: #cce1f6;
+}
+
+
+.ui-widget-header .ui-icon {
+    background-image: url("/css/images/ui-icons_0073ea_256x240.png");
+}
+
+.ui-widget-content .ui-state-highlight {
+    background: white;
+    color: #17548d;
+}
+
+.ui-widget-content .ui-state-active {
+    background: #17548d;
+    color: white;
+}
+
+
+.ui-state-default, .ui-widget-content .ui-state-default, .ui-widget-header .ui-state-default {
+    border: 1px solid #7dabd6;
+}

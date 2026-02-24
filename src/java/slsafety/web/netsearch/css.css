@@ -1,0 +1,8 @@
+#nsdCamList {
+	border: 1px solid black;
+	line-height: 1.5em;
+	padding: 0.5em;
+	vertical-align: top;
+	overflow: auto;
+	height: 15em;
+}

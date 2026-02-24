@@ -1,0 +1,77 @@
+#arc {
+	z-index: 5000;
+	left: 0;
+	top: 0;
+        height: 90vh;
+}
+
+#wait {
+	text-align: center;
+	vertical-align: middle;
+	width: 100%;
+	height: 100%;
+	font-weight: bold;
+	font-size: 1.2em;
+}
+
+.tcc {
+	display: table-cell;
+	height: 32px;
+	vertical-align: middle;
+}
+
+.play_button {
+	padding-left: 1em;
+}
+
+#arc-cam {
+	max-width: 96vw;
+	max-height: 96vh;
+	display: inline-block;
+	text-align: center; 
+	vertical-align: middle; 
+        width: 100%;
+}
+
+object {
+	pointer-events: none;
+}
+
+.arc-btn {
+	width: 32px;
+	height: 32px;
+	display: inline-block;
+	box-sizing: border-box;
+}
+
+#arc-header {
+	display: flex;
+}
+
+#arc-close {
+	display: flex;
+	flex: 1;
+	justify-content: flex-start;
+}
+
+#arcPlace {
+	display: flex;
+	flex: 1;
+	justify-content: center;
+	min-width: 90%;
+}
+
+#arc-header-right {
+	display: flex;
+	flex: 1;
+	justify-content: flex-end;
+}
+
+.arc-btn-scale {
+    width: 2em;
+    height: 2em;
+    background-color: #b7dafc;
+    font-weight: bold;
+    color: #17548d;
+    border: 1px solid #7dabd6;
+}

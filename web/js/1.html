@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <script src="d3.v7.js"></script>
+</head>
+<body>
+
+<span id="svg"></span>
+
+<script>
+//  aapl = d3.csv("./3ccff97fd2d93da734e76829b2b066eafdaac6a1fafdec0faf6ebc443271cfc109d29e80dd217468fcb2aff1e6bffdc73f356cc48feb657f35378e6abbbb63b9.csv");
+
+  var aapl =
+
+[
+  { Date: new Date("2013-05-13"), Close: 64.500000 },
+  { Date: new Date("2013-05-14"), Close: 63.408573 },
+  { Date: new Date("2013-05-15"), Close: 61.264286 },
+  { Date: new Date("2013-05-16"), Close: 62.082859 },
+  { Date: new Date("2013-05-17"), Close: 51.894287 },
+  { Date: new Date("2013-05-20"), Close: 43.275715 },
+  { Date: new Date("2013-05-21"), Close: 32.808571 },
+  { Date: new Date("2013-05-22"), Close: 23.049999 },
+  { Date: new Date("2013-05-23"), Close: 13.162857 },
+
+  { Date: new Date("2013-05-24"), Close: 64.500000 },
+  { Date: new Date("2013-05-25"), Close: 63.408573 },
+  { Date: new Date("2013-05-26"), Close: 61.264286 },
+  { Date: new Date("2013-05-27"), Close: 62.082859 },
+  { Date: new Date("2013-05-28"), Close: 51.894287 },
+  { Date: new Date("2013-05-29"), Close: 43.275715 },
+  { Date: new Date("2013-05-30"), Close: 32.808571 },
+  { Date: new Date("2013-05-31"), Close: 23.049999 },
+]
+
+  const width = 1000;
+  const height = 500;
+
+  const marginTop = 20;
+  const marginRight = 30;
+  const marginBottom = 30;
+  const marginLeft = 40;
+
+  // Declare the x (horizontal position) scale.
+  const x = d3.scaleUtc(d3.extent(aapl, d => d.Date), [marginLeft, width - marginRight]);
+
+  // Declare the y (vertical position) scale.
+  const y = d3.scaleLinear([0, d3.max(aapl, d => d.Close + 10)], [height - marginBottom, marginTop]);
+
+  // Declare the line generator.
+  const line = d3.line()
+      .x(d => x(d.Date))
+      .y(d => y(d.Close));
+
+  // Create the SVG container.
+  const svg = d3.select("#svg").append("svg")
+      .attr("viewBox", [0, 0, width, height])
+      .attr("width", width)
+      .attr("height", height)
+      .attr("style", "max-width: 100%; height: auto; height: intrinsic; font: 10px sans-serif;")
+      .style("-webkit-tap-highlight-color", "transparent")
+      .style("overflow", "visible")
+      .on("pointerenter pointermove", pointermoved)
+      .on("pointerleave", pointerleft)
+      .on("touchstart", event => event.preventDefault());
+
+  svg.append("rect")
+    .attr("width", "100%")
+    .attr("height", "100%")
+    .attr("fill", "yellow");
+
+  svg.append("rect")
+    .attr("x", marginLeft)
+    .attr("y", marginTop)
+    .attr("width", width - marginLeft - marginRight)
+    .attr("height", height - marginTop - marginBottom)
+    .attr("fill", "skyblue");
+
+  // Add the x-axis.
+  svg.append("g")
+      .attr("transform", `translate(0,${height - marginBottom})`)
+      .call(
+         d3.axisBottom(x)
+        .tickFormat(d3.timeFormat("%Y-%m-%d"))
+        .ticks(width / 80)
+        .tickSizeOuter(0)
+      )
+      .call(g => g.selectAll(".tick line").clone()
+          .attr("y2", -height + marginTop + marginBottom)
+          .attr("stroke-opacity", 0.1))
+
+  // Add the y-axis, remove the domain line, add grid lines and a label.
+  svg.append("g")
+      .attr("transform", `translate(${marginLeft},0)`)
+      .call(d3.axisLeft(y).ticks(height / 40))
+//      .call(g => g.select(".domain").remove())
+      .call(g => g.selectAll(".tick line").clone()
+          .attr("x2", width - marginLeft - marginRight)
+          .attr("stroke-opacity", 0.1))
+      .call(g => g.append("text")
+          .attr("x", -marginLeft)
+          .attr("y", 10)
+          .attr("fill", "currentColor")
+          .attr("text-anchor", "start")
+          .text("^ Количество"));
+
+  // Append a path for the line.
+  svg.append("path")
+      .attr("fill", "none")
+      .attr("stroke", "steelblue")
+      .attr("stroke-width", 1.5)
+      .attr("d", line(aapl));
+
+  // Create the tooltip container.
+  const tooltip = svg.append("g");
+
+  function formatValue(value) {
+    return value.toLocaleString("en"/*, {
+      style: "currency",
+      currency: "USD"
+    }*/
+    );
+  }
+  
+  function formatDate(date) {
+    return date.toLocaleString("ru", {
+      month: "short",
+      day: "numeric",
+      year: "numeric",
+//      timeZone: "UTC"
+    });
+  }
+  
+  // Add the event listeners that show or hide the tooltip.
+  const bisect = d3.bisector(d => d.Date).center;
+
+  function pointermoved(event) {
+    const i = bisect(aapl, x.invert(d3.pointer(event)[0]));
+    tooltip.style("display", null);
+    tooltip.attr("transform", `translate(${x(aapl[i].Date)},${y(aapl[i].Close)})`);
+
+    const path = tooltip.selectAll("path")
+      .data([,])
+      .join("path")
+        .attr("fill", "wheat")
+        .attr("stroke", "black");
+
+    const text = tooltip.selectAll("text")
+      .data([,])
+      .join("text")
+      .call(text => text
+        .selectAll("tspan")
+        .data([formatDate(aapl[i].Date), formatValue(aapl[i].Close)])
+        .join("tspan")
+          .attr("x", 0)
+          .attr("y", (_, i) => `${i * 1.5}em`)
+//          .attr("font-weight", (_, i) => i ? null : "bold")
+          .text((d, i) => (i ? "Количество: " : "Дата: ") + d));
+
+    size(text, path);
+  }
+
+  function pointerleft() {
+    tooltip.style("display", "none");
+  }
+
+  // Wraps the text with a callout path of the correct size, as measured in the page.
+  function size(text, path) {
+    const {x, y, width: w, height: h} = text.node().getBBox();
+    text.attr("transform", `translate(${-w / 2},${15 - y})`);
+    path.attr("d", `M${-w / 2 - 10},5H-5l5,-5l5,5H${w / 2 + 10}v${h + 20}h-${w + 20}z`);
+  }
+
+</script>
+
+</body>
+</html>

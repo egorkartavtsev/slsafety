@@ -1,0 +1,28 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"
+      abc="def"> 
+    <head>
+        <link rel="shortcut icon" href="favicon.ico" type="image/jpeg" />
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <script src="js/jquery-1.12.4.min.js" type="text/javascript"></script>
+        <script src="js/jquery-ui-1.11.4.min.js" type="text/javascript"></script>
+        <script src="js/jquery.ui-contextmenu.min.js" type="text/javascript"></script>
+        <script src="js/calendar-init.js" type="application/javascript"></script>
+        <link rel="stylesheet" type="text/css" href="css/style.css" />
+        <link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+        <title wicket:id="title"></title>
+        <wicket:header-items/>
+    </head>
+    <body class="th_body">
+        <div class="top-grid">
+            <div class="top-header">
+                <section wicket:id="headerpanel" />
+            </div>
+            <section class="top-content content_container"> 
+                <wicket:child/> 
+            </section> 
+        </div>
+    </body> 
+</html>

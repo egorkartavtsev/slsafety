@@ -1,0 +1,46 @@
+.head-place {
+    font-size: 0.8em;
+}
+
+.logo {
+    margin-top: 4px;
+    margin-left: 1em;
+    color: white;
+}
+
+.menu {
+    margin-right: 1em;
+    color: white;
+    margin-top: 4px;
+}
+
+.header {
+    height: 55px;
+    position: relative;
+}
+
+.header1, .header2 {
+    text-align: center;
+    color: white;
+}
+
+.header2 {
+    font-family: arial,helvetica,sans-serif;
+    font-size: 1.4em;
+    padding-top: 0.5em;
+}
+
+.header1 {
+    font-weight: bold;
+    font-size: 0.8em;
+    padding-top: 0.5em;
+}
+
+li.ui-menu-item {
+    font-size: 1.25em;
+}
+
+ul.ui-menu {
+    box-shadow: 4px 4px 16px gray;
+    font-size: initial;
+}

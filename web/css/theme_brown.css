@@ -1,0 +1,87 @@
+.th_body {
+	background: #ffffff;
+}
+
+.th_header {
+	background: #d49a53;
+}
+
+.th_dark_text {
+	color: rgba(107, 63, 11, 1);
+}
+
+.th_menu {
+	background-color: #ede4d4;
+	color:#3f3731b3;
+}
+
+.th_menu a:hover { 
+	background-color: #d49a539c; 
+}
+
+.th_menu a:link, table.menu a:visited { 
+	color: #3f3731b3; 
+}
+
+.th_group {
+	background-color: rgb(220,174,116);
+	color: white;
+	border-bottom: 1px solid white;
+}
+
+.th_table th {
+	background-color: #d49a53; 
+	color: white;
+}
+
+div.ol-control button {
+	background: #d49a53;
+}
+
+
+.th_table tr.items:nth-child(2n + 1) {
+	background-color: #ede4d4;
+}
+
+.th_light {
+	background-color: white;
+}
+
+.th_map_cam_label {
+	color: white;
+	background-color: #d49a53;
+	font-size: 0.8em;
+	padding: 2px 4px 2px 4px;
+}
+
+.th_video_window {
+	background: #f2ece0;
+}
+
+.th_video_header {
+	background: #d49a53;
+}
+
+.focused {
+	border: solid 1px #d49a53 !important;
+	background-color: #eb86091f !important;
+}
+
+.focused td {
+	border-top-color: #d49a53 !important;
+	border-bottom-color: #d49a53 !important;
+}
+
+.svg-arc-control {
+	fill: #d49a53;
+	color: #d49a53;
+}
+
+.svg-arc-control:active {
+	background-color: #ede4d4;
+}
+
+.svg-fill {
+	fill: red;
+	color: blue;
+}

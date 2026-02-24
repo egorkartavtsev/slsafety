@@ -1,0 +1,106 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"
+      abc="def"> 
+    <head>
+        <wicket:head>
+        </wicket:head>
+    </head>
+    
+    <wicket:extend>
+        <style>
+            .settings {
+                margin-top: 3em;
+                text-align: center;
+            }
+            .email {
+                display: inline-block;
+            }
+            .settings-label {
+                font-weight: bold;
+                font-size: 2em;
+                margin-bottom: 0.3em;
+            }
+            .buttons {
+                text-align: right;
+            }
+            .buttons input {
+                margin-top: 0.5em;
+            }
+        </style>
+        <div class="settings">
+            <div class="email">
+                
+                <form wicket:id="settingsForm">
+                    <table>
+                        <tr>
+                            <td colspan="2"><div class="settings-label">Почта</div></td>
+                        </tr>
+                        <tr>
+                            <td>SMTP сервер</td>
+                            <td><input wicket:id="email.host" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Порт</td>
+                            <td><input wicket:id="email.port" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Email отправителя</td>
+                            <td><input wicket:id="email.from" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Пользователь</td>
+                            <td><input wicket:id="email.login" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Пароль</td>
+                            <td><input wicket:id="email.password" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Включать изображение</td>
+                            <td><input wicket:id="email.addImage" type="checkbox"></td>
+                        </tr>
+                        <tr>
+                            <td colspan="2"><div class="settings-label">Выгрузка в сервис Видеоаналитика</div></td>
+                        </tr>
+                        <tr>
+                            <td>ID проекта</td>
+                            <td><input wicket:id="upload.project_id" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>ID сценария</td>
+                            <td><input wicket:id="upload.scenario_id" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Адрес сервиса загрузки</td>
+                            <td><input wicket:id="upload.host" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Адрес сервиса управления</td>
+                            <td><input wicket:id="upload.host_ctrl" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Пользователь</td>
+                            <td><input wicket:id="upload.login" type="text"></td>
+                        </tr>
+                        <tr>
+                            <td>Пароль</td>
+                            <td><input wicket:id="upload.password" type="password"></td>
+                        </tr>
+                        <tr class="buttons">
+                            <td colspan="2">
+                                <input wicket:id="ok" type="submit" value="OK">
+                                <input wicket:id="cancel" type="submit" value="Отмена">
+                            </td>
+                        </tr>
+                    </table>
+                </form>	
+            </div>				
+        </div>
+
+        <script>
+            $(document).ready(loc_init);
+        </script>
+    </wicket:extend>
+</html>

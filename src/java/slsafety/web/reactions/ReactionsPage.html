@@ -1,0 +1,76 @@
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"
+      abc="def"> 
+    <head>
+        <wicket:head>
+            <link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+            <link rel="stylesheet" type="text/css" href="css/alist.css" />
+            <script src="js/kbnav.js" type="text/javascript"></script>
+            <script src="js/jquery-ui-1.11.4.min.js" type="text/javascript"></script>
+            <wicket:link>
+                <script type="text/javascript" src="rp.js"></script>
+                <link rel="stylesheet" type="text/css" href="rp.css" />
+            </wicket:link>
+            <script type="text/javascript">
+                $(document).ready(init);
+                $(document).ready(calcLayout);
+                $(window).resize(calcLayout);
+            </script>
+        </wicket:head>
+    </head>
+    
+    <wicket:extend>
+        <style>
+        </style>
+        
+        <center class="main">
+            <div class="top-panel">
+                <table id="alist" class="alist th_table">
+                    <thead>
+                        <tr class="th" style="vertical-align: top;">
+                            <th>Реакция</th>
+                            <th>Комментарий</th>
+                        </tr>
+                    </thead>
+                    <tr wicket:id="reaction" tabindex="0" class="users items" title="">
+                        <td><span wicket:id="name" class="name"></span></td>
+                        <td><span wicket:id="comment" class="comment"></span></td>
+                    </tr>
+                </table>
+            </div>
+            <div class="bottom-panel">
+                <button id="addReaction">Добавить</button>
+                <button id="editReaction">Изменить</button>
+                <button wicket:id="delReaction" id="delReaction">Удалить</button>
+            </div>
+            
+            <div id="reactionDlg" title="Реакция" style="display: none;">
+                <form wicket:id="form">
+                    <input wicket:id="dlgId" id="dlgId" type="hidden">
+                        <table class="fields">
+                            <tr>
+                                <td>
+                                    <table>
+                                        <tr>
+                                            <td>Название</td>
+                                            <td><input wicket:id="dlgName" id="dlgName" type="text" name="name"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Комментарий</td>
+                                            <td><input wicket:id="dlgComment" id="dlgComment" type="text" name="comment"></td>
+                                        </tr>
+                                    </table>
+                                </td>
+                            </tr>
+                        </table>
+                                
+                        <div style="display:none;">
+                            <button wicket:id="submit" id="submit">submit</button>
+                        </div>
+                </form>	
+            </div>				
+        </center>
+    </wicket:extend>
+</html>

@@ -1,0 +1,61 @@
+.left {
+    float: left;
+    width: calc(100% - 15em);
+}
+
+.right {
+    float: right;
+    width: 15em;
+}
+
+.workshops {
+    border: 1px solid lightgray;
+    margin: 1em;
+    padding: 1em;
+    max-height: calc(90% - 50px);
+    overflow: auto;
+    width: calc(100% - 2em);
+}
+
+.site {
+}
+
+.cam {
+}
+
+.buttons {
+    margin-top: 1em;
+}
+
+.buttons button {
+    display: block;
+    margin-bottom: 0.5em
+}
+
+.alist td.workshop-name {
+    font-weight: bold;
+}
+
+.alist td.site-name {
+    padding-left: 1em;
+}
+
+.alist td.cam-name {
+    padding-left: 2em;
+    font-style: italic;
+    color: gray;
+}
+
+.notfocused {
+    border: inherit;
+}
+
+.cams-select {
+    border: 1px solid lightgray;
+    min-width: 20em;
+    padding: 0.5em;
+}
+
+.cam-item {
+    font-size: 0.75em;
+}

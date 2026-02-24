@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE properties SYSTEM "http://java.sun.com/dtd/properties.dtd">
+<properties>
+    <entry key="LoginValidator.badLogin">Логин должен быть длиной от 3 до 20 символов</entry>
+    <entry key="PasswordValidator.badPassword">Пароль должен быть длиной от 3 до 20 символов</entry>
+    <entry key="LoginPanel.loginError">Неверное имя пользователя или пароль</entry>
+</properties>

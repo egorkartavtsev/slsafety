@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:wicket>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>UsersPanel</title>
+        <wicket:head>
+            <link rel="stylesheet" type="text/css" href="css/jquery-ui.css" />
+            <link rel="stylesheet" type="text/css" href="css/alist.css" />
+            <script src="js/kbnav.js" type="text/javascript"></script>
+            <script src="js/ResultsPanel.js?2" type="text/javascript"></script>
+            <script src="js/jquery-ui-1.11.4.min.js" type="text/javascript"></script>
+            <wicket:link>
+                <script type="text/javascript" src="up.js"></script>
+                <link rel="stylesheet" type="text/css" href="up.css" />
+            </wicket:link>
+            <script type="text/javascript">
+                $(document).ready(init);
+                $(document).ready(calcLayout);
+                $(window).resize(calcLayout);
+            </script>
+        </wicket:head>
+    </head>
+    <body>
+        <wicket:panel>
+            <center class="main">
+                <div class="top-panel">
+                    <table id="alist" class="alist th_table">
+                        <thead>
+                            <tr class="th" style="vertical-align: top;">
+                                <th>Имя</th>
+                                <th>Роль</th>
+                            </tr>
+                        </thead>
+                        <tr wicket:id="user" tabindex="0" class="users items" title="">
+                            <td wicket:id="name" class="name"></td>
+                            <td><span wicket:id="role"></span></td>
+                        </tr>
+                    </table>
+                </div>
+                <div class="bottom-panel">
+                    <button id="addUser">Добавить</button>
+                    <button id="editUser">Изменить</button>
+                    <button wicket:id="delUser" id="delUser">Удалить</button>
+                </div>
+            </center>
+
+            <div id="userDlg" title="Пользователь" style="display: none;">
+                <form wicket:id="form">
+                    <input wicket:id="dlgId" id="dlgId" type="hidden">
+                    <input id="dlgSites" name="dlgSites" type="hidden">
+                        <table class="fields">
+                            <tr>
+                                <td>
+                                    <table>
+                                        <tr>
+                                            <td>Имя</td>
+                                            <td><input wicket:id="dlgName" id="dlgName" type="text" name="name"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>Пароль</td>
+                                            <td><input wicket:id="dlgPass" id="dlgPass" type="text" name="pass"></td>
+                                        </tr>
+                                        <tr>
+                                            <td>E-mail</td>
+                                            <td><input wicket:id="dlgEmail" id="dlgEmail" type="text" name="email"></td>
+                                        </tr>
+                                        <tr>
+                                            <td colspan="2">
+                                                <span wicket:id="dlgRole">
+                                                <fieldset>
+                                                    <legend>Роль</legend>
+
+                                                    <input wicket:id="1" type="radio" id="dlgAdmin" name="dlgRole" value="1" />
+                                                    <label for="dlgSysAdmin">Администратор</label><br/>
+
+                                                    <input wicket:id="2" type="radio" id="dlgWSAdmin" name="dlgRole" value="2" />
+                                                    <label for="dlgWSAdmin">Начальник цеха</label><br/>
+
+                                                    <input wicket:id="0" type="radio" id="dlgOper" name="dlgRole" value="0" />
+                                                    <label for="dlgOper">Оператор</label><br/>
+                                                </fieldset>
+                                                </span>
+                                            <!--
+                                            <td>Администратор</td>
+                                            <td><input wicket:id="dlgAdmin" id="dlgAdmin" type="checkbox" name="admin"></td>
+                                            -->
+                                            </td>
+                                        </tr>
+                                    </table>
+                                </td>
+                                <td>
+                                    <div class="workshops">
+                                        <div wicket:id="loc-item">
+                                            <div class="ws"><span wicket:id="ws-name" class="ws-label">Цех №1</span></div>
+                                            <div wicket:id="sites" class="site">
+                                                <input wicket:id="site-cb" type="checkbox">
+                                                <span wicket:id="site-name" class="site-label">Площадка №1</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </td>
+                            </tr>
+                        </table>
+                                
+                        <div style="display:none;">
+                            <button wicket:id="submit" id="submit">submit</button>
+                        </div>
+                </form>	
+            </div>				
+        </wicket:panel>
+    </body>
+</html>

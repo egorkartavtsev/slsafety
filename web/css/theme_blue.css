@@ -1,0 +1,66 @@
+.th_body {
+}
+
+.th_header {
+	background: #0089b6;
+}
+
+.th_menu {
+	background: #F0F0F0;
+}
+
+.th_menu a:hover { 
+}
+
+.th_menu a:link, table.menu a:visited { 
+}
+
+.th_group {
+	background-color: #0089b6;
+	color: white;
+}
+
+.th_table th {
+	background-color: #e0e0e0; 
+}
+
+div.ol-control button {
+}
+
+.th_light, .th_table tr.items:nth-child(2n + 1) {
+	background-color: #f0f0f0;
+}
+
+.th_map_cam_label {
+	color: white;
+	background-color: #0089b6;
+	font-size: 12px;
+	padding: 2px 4px 2px 4px;
+}
+
+.th_video_window {
+	background: white;
+}
+
+.th_video_header {
+	background: #c0c0c0;
+}
+
+.focused {
+	border: solid 1px rgb(10, 190, 255) !important;
+	background-color: rgb(224, 240, 255) !important;
+}
+
+.focused td {
+	border-top-color: rgb(10, 190, 255) !important;
+	border-bottom-color: rgb(10, 190, 255) !important;
+}
+
+.svg-arc-control {
+}
+
+.svg-arc-control:active {
+}
+
+.svg-fill {
+}

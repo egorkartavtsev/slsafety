@@ -1,0 +1,107 @@
+<wicket:head>
+    <script src="/js/jquery.timers.js" type="application/javascript"></script>
+    <script src="/js/jquery.datetimepicker.full.js" type="application/javascript"></script>
+    <script src="/js/svg-inject.min.js" type="application/javascript"></script>
+    <link rel="stylesheet" type="text/css" href="/css/jquery.datetimepicker.css" />
+    <wicket:link>
+        <script src="js.js" type="application/javascript"></script>
+        <link rel="stylesheet" type="text/css" href="css.css" />
+    </wicket:link>
+</wicket:head>
+
+<wicket:panel>
+    <div id="arc" class="">
+        <script wicket:id="jsArc"></script>
+        <div style="position: relative; left: 0; top: 0; opacity:1">
+            <table style='width:100%; height: 100%;'>
+                <tr>
+                    <td>
+                        <span class="tcc">
+                            <input id="arc-time-start" type="text" size="18">
+                        </span>
+                        <span class="tcc">
+                            <input id="arc-time-stop" type="text" size="18">
+                        </span>
+                        <span class="tcc">
+                            <select id="arc-speed" name="arc-speed">
+                                <option value="1">x/25&nbsp;(1&nbsp;к/c)</option>
+                                <option value="12">x/2&nbsp;(12&nbsp;к/c)</option>
+                                <option value="25" selected="1">1x&nbsp;(25&nbsp;к/c)</option>
+                                <option value="30">1.2x&nbsp;(30&nbsp;к/c)</option>
+                                <option value="100">4x&nbsp;(100&nbsp;к/c)</option>
+                                <option value="250">10x</option>
+                                <option value="1250">50x</option>
+                                <option value="2500">100x</option>
+                                <option value="5000">200x</option>
+                            </select>
+                        </span>
+                        <span class="tcc play_button">
+                            <span id="arc-rewind" class="arc-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" 
+                                     id="svg-rewind" class="svg-arc-control"
+                                     width="32px" height="32px"
+                                     viewBox="0 0 32 32">
+                                <polygon class="svg-fill" fill="currentcolor" points="8,8 12,8 12,16 24,8 24,24 12,16 12,24 8,24"/>
+                                </svg>
+                            </span>
+                            <span id="arc-play" class="arc-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" 
+                                     id="svg-play" class="svg-arc-control"										
+                                     width="32px" height="32px"
+                                     viewBox="0 0 32 32">
+                                <polygon class="svg-fill" fill="currentcolor" points="10,8 22,16 10,24"/>
+                                </svg>
+                            </span>
+                            <span id="arc-stop" class="arc-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" 
+                                     id="svg-stop" class="svg-arc-control"
+                                     width="32px" height="32px"
+                                     viewBox="0 0 32 32">
+                                <rect class="svg-fill" fill="currentcolor" x="8" y="8" width="16" height="16"/>
+                                </svg>
+                            </span>
+                            <span id="arc-step-back" class="arc-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" 
+                                     id="svg-step-back" class="svg-arc-control"										
+                                     width="32px" height="32px"
+                                     viewBox="0 0 32 32">
+                                <polygon class="svg-fill" fill="currentcolor" 
+                                         points="22,8 10,16 22,24 22,20 16,16 22,12"/>
+                                </svg>
+                            </span>
+                            <span id="arc-step-forward" class="arc-btn">
+                                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" 
+                                     id="svg-step-forward" class="svg-arc-control"										
+                                     width="32px" height="32px"
+                                     viewBox="0 0 32 32">
+                                <polygon class="svg-fill" fill="currentcolor" 
+                                         points="10,8 22,16 10,24 10,20 16,16 10,12"/>
+                                </svg>
+                            </span>
+                        </span>
+                        <span class="tcc">
+                            <span id="arc-imageTime" class="tcc"></span>
+                        </span>
+<!--                        
+                        <span class="tcc">
+                            <button id="arc-plus" class="arc-btn-scale">+</button>
+                        </span>
+                        <span class="tcc">
+                            <button id="arc-minus" class="arc-btn-scale">-</button>
+                        </span>
+-->
+                    </td>
+                </tr>
+                <tr align="center">
+                    <td align="center" style="text-align: center; vertical-align: middle; height:100%; max-height: 90vh;">
+                        <div id="arc-cont" style="position: relative; width: 100%;">
+                        </div>
+                        <span wicket:id="arc_video_panel" id="arc-cam">
+                            Ожидание видео
+                        </span>
+                    </td>
+                </tr>
+            </table>
+        </div>
+    </div>
+</wicket:panel>

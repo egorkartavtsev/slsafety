@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns:wicket>
+    <head>
+        <meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+        <title>LoginPanel</title>
+	<wicket:head>
+	    <style>
+			.feedbackPanelERROR { display: inline; color:red; font-weight: bold; }
+			section.top-content {
+				display: flex;
+				justify-content: center;
+				align-items: center;
+			}
+	
+			
+	    </style>
+		<script>
+			function validate()
+			{
+				var valName = $("#name").val();
+				var valPass = $("#pass").val();
+				if(valName == "") {
+					alert("Необходимо ввести имя пользователя!");
+					return false;
+				}
+
+				var re = /^[0-9a-zA-Zа-яА-Я._-]+$/;
+				if(!(regs = valName.match(re))) {
+					alert("Неверное имя пользователя!");
+					return false;
+				}
+/*					
+				if(valPass != "") {
+					re = /^[0-9a-ZA-Z.!@#$%^&*()_=]+$/;
+					if(!(regs = valPass.match(re))) {
+						alert("Неверный пароль!");
+						return false;
+					}
+				}
+*/					
+				return true;
+			}
+		</script>
+		
+	</wicket:head>
+    </head>
+    <body>
+        <wicket:panel>
+			<div class="login-panel">
+				<div class="page-header">Вход в систему</div>
+				<form wicket:id="loginForm" onsubmit="return validate();">
+					<table align=center>
+						<tr>
+							<td>Пользователь </td>
+							<td><input wicket:id="login" name='user' id='name' type='text' maxlength='20' style="width: 15em;" /></td>
+						</tr>
+						<tr>
+							<td>Пароль</td>
+							<td><input wicket:id="password" name='pass' id='pass' type='password' style="width: 15em;"/></td>
+						</tr>
+						<tr>
+							<td></td>
+							<td><input type='submit' value='Войти' /></td>
+						</tr>
+						<tr>
+							<td colspan="2" align="center">
+								<span wicket:id="feedback">&nbsp;</span>
+							</td>
+						</tr>
+					</table>
+				</form>
+			</div>
+        </wicket:panel>
+    </body>
+</html>

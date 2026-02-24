@@ -1,0 +1,44 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml"  
+      xmlns:wicket="http://wicket.apache.org/dtds.data/wicket-xhtml1.4-strict.dtd"  
+      xml:lang="en"  
+      lang="en"> 
+    <head>
+        <title></title>
+        <wicket:head>
+            <wicket:link>
+                <link rel="stylesheet" type="text/css" href="header.css" />
+                <script src="header.js" type="text/javascript"></script>
+            </wicket:link>
+        </wicket:head>
+    </head>
+    <body>
+        <wicket:panel>
+            <script>
+                $(document).ready(header_init);
+            </script>
+            
+	    <div class="header th_header">
+                <div style="float: left" class="logo">
+                    <svg fill="currentColor" height="40" viewBox="0 0 50 40" width="50" xmlns="http://www.w3.org/2000/svg">
+                      <path d="m39.2304.0679932-14.4107 13.3235068-14.4183-13.3235068-10.4014 39.7015068h4.65846l8.24774-31.48768 11.9135 10.98768 11.8982-10.99536 8.2706 31.49536 4.6509.0076z"></path>
+                      <path d="m24.8197 21.613-10.745-9.7429-6.99535 27.8994h4.63555l4.941-19.7393 8.1638 7.4301 8.1485-7.3994 4.941 19.7086h4.6432l-7.003-27.9071z"></path>
+                      <path d="m33.037 28.2978-1.0463-4.8638-11.5087 10.081 1.367-6.3544-4.2232-3.8111-3.4976 16.42h5.0097l5.216-4.3106 4.8112 4.3182 6.2545-.0076-7.7972-7.0075z"></path>
+                    </svg>
+                </div>
+                <div wicket:id="menu" style="float: right;" id="menu" class="menu">
+                    <svg fill="currentColor" 
+                         height="40" width="50"
+                         viewBox="0 0 50 40" 
+                         xmlns="http://www.w3.org/2000/svg">
+                      <rect x="0" y="6" width="40" height="6"/>
+                      <rect x="0" y="18" width="40" height="6"/>
+                      <rect x="0" y="30" width="40" height="6"/>
+                    </svg>
+                </div>
+<!--                <div class="header1">&laquo;Спецлаб Безопасность&raquo;</div> -->
+                <div class="header2">Комплексы машинного зрения ММК</div>
+	    </div>
+        </wicket:panel>
+    </body>
+</html>
